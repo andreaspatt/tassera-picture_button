@@ -2,7 +2,7 @@
 # Made for a child who cannot read yet: the picture is the label. It uses plugin API 0.17 (pictures on a tile, the
 # `entity:` address, on_picture) and the manifest's `domains`, as plugins/picture_frame does (docs/FIRMWARE_API.md).
 id: picture_button
-version: 0.1.0
+version: 0.2.0
 api: "0.17"
 icon: image
 maintainer: andreaspatt
@@ -26,11 +26,14 @@ tiles:
     memory: 600
     # One place for the picture (plugin API 0.10).
     pictures: 1
-    # The entity the tile belongs to: the picture is its own `entity_picture`, a tap runs it.
-    domains: [script, scene, button, input_button]
+    # The entity the tile belongs to: its own `entity_picture` is the picture. An `image` entity (a Template helper
+    # "Image") is the usual one: its picture is served at /api/image_proxy/, which the app can always fetch. What a tap runs
+    # is the entity of the option `target`, or the tile's own entity when that is a script, scene or button.
+    domains: [image, script, scene, button, input_button]
     example: tile_example
     preview: { title: "{name}" }
     options:
+      - { id: target, kind: entity, domains: [script, scene, button, input_button], label: target, hint: target_hint }
       - { id: fit, kind: choice, label: fit, hint: fit_hint, default: cover,
           choices: [{ value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
       - { id: caption, kind: toggle, label: caption, hint: caption_hint, default: false }

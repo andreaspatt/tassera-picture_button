@@ -8,8 +8,8 @@ using tessera::Font;
 namespace ui = tessera::ui;
 
 // The tile: one place for a picture over the whole card, and a tap that runs the tile's entity.
-// The picture is the entity's own (`entity_picture`, an address of Home Assistant such as /local/bobo.png: the address
-// `entity:<entity>`, plugin API 0.17). A tap calls the action that fits the entity's domain: a script is run, a scene is
+// The picture is the tile entity's own (`entity_picture`: for an image entity an address of /api/image_proxy/, which the
+// Tessera app can always fetch; the address `entity:<entity>`, plugin API 0.17). A tap calls the action that fits the entity's domain: a script is run, a scene is
 // turned on, a button is pressed. The name stands over the picture only when the caption option is on, or where the
 // picture did not come, so a child sees nothing but the picture.
 class ButtonTile : public tessera::Tile {
@@ -22,6 +22,7 @@ class ButtonTile : public tessera::Tile {
     pause_ms_ = static_cast<uint32_t>(c.options["pause"] | 2) * 1000U;
     name_ = c.name;
     entity_ = c.entity;
+    target_ = roomy::text(std::string(c.options["target"] | ""));
     height_ = c.height;
     if (ui::pictures()) {
       place_ = ui::picture(c.parent);
@@ -52,12 +53,13 @@ class ButtonTile : public tessera::Tile {
 
   // A short tap: run the entity. A pause after each tap keeps small hands from starting it again and again.
   void on_tap() override {
-    if (entity_.empty()) return;
+    const std::string run = run_entity();
+    if (run.empty()) return;
     const uint32_t now = millis();
     if (last_tap_ != 0 && now - last_tap_ < pause_ms_) return;
-    const char *service = service_name();
+    const char *service = service_name(run);
     if (!service) return;
-    if (tessera::action(service, roomy::plain(entity_))) last_tap_ = now ? now : 1;
+    if (tessera::action(service, run)) last_tap_ = now ? now : 1;
   }
 
  private:
@@ -67,9 +69,16 @@ class ButtonTile : public tessera::Tile {
     return entity.empty() ? std::string() : "entity:" + entity;
   }
 
-  // What a tap calls, by the entity's domain.
-  const char *service_name() const {
+  // What a tap runs: the entity of the option `target`, or the tile's own entity when that is a script, scene or button
+  // (and not the picture's image entity).
+  std::string run_entity() const {
+    if (!target_.empty()) return roomy::plain(target_);
     const std::string entity = roomy::plain(entity_);
+    return entity.rfind("image.", 0) == 0 ? std::string() : entity;
+  }
+
+  // What a tap calls, by the domain of the entity it runs.
+  static const char *service_name(const std::string &entity) {
     if (entity.rfind("script.", 0) == 0) return "script.turn_on";
     if (entity.rfind("scene.", 0) == 0) return "scene.turn_on";
     if (entity.rfind("input_button.", 0) == 0) return "input_button.press";
@@ -81,7 +90,7 @@ class ButtonTile : public tessera::Tile {
   void show_words() {
     const bool say_none = !place_ || missing_;
     std::string words;
-    if (entity_.empty()) words = plugin_->text("choose");
+    if (entity_.empty() || run_entity().empty()) words = plugin_->text("choose");
     else if (say_none) words = name_.empty() ? plugin_->text("no_picture") : roomy::plain(name_);
     else if (caption_) words = roomy::plain(name_);
     ui::set_text(label_, words);
@@ -95,7 +104,7 @@ class ButtonTile : public tessera::Tile {
   }
 
   const tessera::Plugin *plugin_;
-  tessera::Text name_, entity_;   // kept as long as the card: PSRAM first (docs/FIRMWARE_API.md, "Memory")
+  tessera::Text name_, entity_, target_;   // kept as long as the card: PSRAM first (docs/FIRMWARE_API.md, "Memory")
   bool contain_ = false, caption_ = false, missing_ = false;
   uint32_t pause_ms_ = 2000, last_tap_ = 0;
   int height_ = 0;

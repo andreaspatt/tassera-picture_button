@@ -1,7 +1,9 @@
 {
-  "_meta": { "name": "Deutsch" },
+  "_meta": {
+    "name": "Deutsch"
+  },
   "screen": {
-    "choose": "Skript wählen",
+    "choose": "Bild und Skript wählen",
     "no_picture": "Kein Bild"
   },
   "app": {
@@ -16,6 +18,8 @@
     "caption": "Name über dem Bild",
     "caption_hint": "Der Name der Kachel in der Ecke des Bildes. Standardmäßig aus: Ein Kind liest das Bild.",
     "pause": "Pause nach dem Tippen",
-    "pause_hint": "Sekunden, in denen weiteres Tippen nichts bewirkt, damit kleine Hände es nicht immer wieder starten."
+    "pause_hint": "Sekunden, in denen weiteres Tippen nichts bewirkt, damit kleine Hände es nicht immer wieder starten.",
+    "target": "Startet",
+    "target_hint": "Das Skript, die Szene oder der Button, den ein Tipp startet. Leer lassen, wenn die Kachel selbst ein Skript, eine Szene oder ein Button ist."
   }
 }

@@ -1,7 +1,9 @@
 {
-  "_meta": { "name": "English" },
+  "_meta": {
+    "name": "English"
+  },
   "screen": {
-    "choose": "Choose a script",
+    "choose": "Choose a picture and a script",
     "no_picture": "No picture"
   },
   "app": {
@@ -16,6 +18,8 @@
     "caption": "Name over the picture",
     "caption_hint": "The tile's name in the corner of the picture. Off by default: a child reads the picture.",
     "pause": "Pause after a tap",
-    "pause_hint": "Seconds in which another tap does nothing, so small hands cannot start it again and again."
+    "pause_hint": "Seconds in which another tap does nothing, so small hands cannot start it again and again.",
+    "target": "Runs",
+    "target_hint": "The script, scene or button a tap runs. Leave empty when the tile's own entity is a script, scene or button."
   }
 }
