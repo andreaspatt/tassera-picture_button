@@ -1,0 +1,30 @@
+# What tools/preview.py shows (docs/PREVIEW.md): a script with a picture, one without, and the tile before an entity
+# is chosen. The picture comes from the file below, never from the internet.
+tiles:
+  - tile: button
+    name: Bobo
+    entity: script.bobo
+    sizes: [1x1, 2x2]
+  - tile: button
+    name: Whole picture
+    entity: script.bobo
+    options: { fit: contain }
+    sizes: [2x2]
+  - tile: button
+    name: No picture
+    entity: script.train
+    sizes: [2x2]
+  - tile: button
+    name: Not chosen yet
+    sizes: [2x2]
+
+states:
+  script.bobo:
+    state: "off"
+    attributes: { friendly_name: Bobo, entity_picture: /local/kids/bobo.png }
+  script.train:
+    state: "off"
+    attributes: { friendly_name: Train }
+
+pictures:
+  "/local/kids/bobo.png": preview/bobo.jpg

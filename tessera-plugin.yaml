@@ -1,0 +1,37 @@
+# Picture button: a tile that shows one big picture and runs a script (or a scene, or a button) when a finger taps it.
+# Made for a child who cannot read yet: the picture is the label. It uses plugin API 0.17 (pictures on a tile, the
+# `entity:` address, on_picture) and the manifest's `domains`, as plugins/picture_frame does (docs/FIRMWARE_API.md).
+id: picture_button
+version: 0.1.0
+api: "0.17"
+icon: image
+maintainer: andreaspatt
+license: MIT
+stage: beta
+topics: [home, media]
+requires:
+  esphome: 2026.6.2
+boards: any
+flash_kb: 6
+
+permissions:
+  # What a tap may start, by the entity's domain. Nothing else can be called from this plugin.
+  home_assistant_actions: [script.turn_on, scene.turn_on, button.press, input_button.press]
+
+tiles:
+  - id: button
+    name: tile_name
+    icon: image
+    sizes: { min: 1x1, max: 4x4 }
+    memory: 600
+    # One place for the picture (plugin API 0.10).
+    pictures: 1
+    # The entity the tile belongs to: the picture is its own `entity_picture`, a tap runs it.
+    domains: [script, scene, button, input_button]
+    example: tile_example
+    preview: { title: "{name}" }
+    options:
+      - { id: fit, kind: choice, label: fit, hint: fit_hint, default: cover,
+          choices: [{ value: cover, label: fit_cover }, { value: contain, label: fit_contain }] }
+      - { id: caption, kind: toggle, label: caption, hint: caption_hint, default: false }
+      - { id: pause, kind: number, label: pause, hint: pause_hint, default: 2, min: 0, max: 60, step: 1, unit: s }

@@ -1,0 +1,21 @@
+{
+  "_meta": { "name": "English" },
+  "screen": {
+    "choose": "Choose a script",
+    "no_picture": "No picture"
+  },
+  "app": {
+    "name": "Picture button",
+    "summary": "A big picture that runs a script, a scene or a button when it is tapped. For children who cannot read yet.",
+    "tile_name": "Picture button",
+    "tile_example": "A picture that starts a story",
+    "fit": "Fit",
+    "fit_hint": "Cover fills the tile and cuts away what is over; contain shows the whole picture.",
+    "fit_cover": "Cover",
+    "fit_contain": "Contain",
+    "caption": "Name over the picture",
+    "caption_hint": "The tile's name in the corner of the picture. Off by default: a child reads the picture.",
+    "pause": "Pause after a tap",
+    "pause_hint": "Seconds in which another tap does nothing, so small hands cannot start it again and again."
+  }
+}

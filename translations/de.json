@@ -1,0 +1,21 @@
+{
+  "_meta": { "name": "Deutsch" },
+  "screen": {
+    "choose": "Skript wählen",
+    "no_picture": "Kein Bild"
+  },
+  "app": {
+    "name": "Bild-Taste",
+    "summary": "Ein großes Bild, das beim Antippen ein Skript, eine Szene oder einen Button startet. Für Kinder, die noch nicht lesen können.",
+    "tile_name": "Bild-Taste",
+    "tile_example": "Ein Bild, das eine Geschichte startet",
+    "fit": "Anpassung",
+    "fit_hint": "Füllen füllt die Kachel und schneidet Überstehendes ab; Einpassen zeigt das ganze Bild.",
+    "fit_cover": "Füllen",
+    "fit_contain": "Einpassen",
+    "caption": "Name über dem Bild",
+    "caption_hint": "Der Name der Kachel in der Ecke des Bildes. Standardmäßig aus: Ein Kind liest das Bild.",
+    "pause": "Pause nach dem Tippen",
+    "pause_hint": "Sekunden, in denen weiteres Tippen nichts bewirkt, damit kleine Hände es nicht immer wieder starten."
+  }
+}
